@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<header class="page-hero">
+  <div class="container">
+    <p class="kicker reveal">// ARCHIVES</p>
+    <h1 class="page-title glitch reveal" data-text="TRANSMISSION LOG">TRANSMISSION <span class="text-neon">LOG</span></h1>
+    <p class="page-hero__desc reveal">Every writeup, note and field log — indexed chronologically. {{ site.posts | size }} entries and counting.</p>
+  </div>
+</header>
+
+<div class="container page-body">
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="archive-year reveal" aria-labelledby="year-{{ year.name }}">
+    <div class="archive-year__head">
+      <h2 class="archive-year__title" id="year-{{ year.name }}">{{ year.name }}</h2>
+      <span class="archive-year__line" aria-hidden="true"></span>
+      <span class="archive-year__count">{{ year.items | size }} LOGS</span>
+    </div>
+    <ol class="archive-list">
+      {% for post in year.items %}
+      <li class="archive-item">
+        <time class="archive-item__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m.%d" }}</time>
+        <span class="archive-item__node" aria-hidden="true"></span>
+        <div class="archive-item__main">
+          <a class="archive-item__title" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+          <div class="archive-item__tags">
+            {% for cat in post.categories %}<span class="chip chip--mini">{{ cat | escape }}</span>{% endfor %}
+            {% for tag in post.tags limit: 3 %}<span class="archive-item__tag">#{{ tag | escape }}</span>{% endfor %}
+          </div>
+        </div>
+        <span class="archive-item__go" aria-hidden="true">-&gt;</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

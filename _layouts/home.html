@@ -1,0 +1,150 @@
+---
+layout: default
+---
+{% assign posts = site.posts %}
+{% assign cats = site.categories | sort %}
+{% assign tags = site.tags | sort %}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="hero__status reveal">
+        <span class="pulse-dot"></span> SYSTEM ONLINE <span class="slash">//</span> SECURITY RESEARCH LOG <span class="slash">//</span> EST. 2024
+      </p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-top">FREY'S</span>
+        <span class="glitch hero__title-main" data-text="CYBERSEC">CYBERSEC</span>
+        <span class="hero__title-bottom"><span class="hero__bracket">[</span> BLOG <span class="hero__bracket">]</span><span class="hero__cursor" aria-hidden="true">_</span></span>
+      </h1>
+      <p class="hero__tagline">
+        <span class="prompt" aria-hidden="true">&gt;</span>
+        <span id="typewriter"
+              data-words='["Breaking things to learn how to defend them.","Web exploitation, Active Directory and red team field notes.","Documenting 100 Days of Hacking — one shell at a time.","Offense is the best way to understand defense."]'>Breaking things to learn how to defend them.</span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="hero__desc">
+        Raw, in-the-trenches notes from labs, HTB/THM boxes and bug hunting — written so future-me (and you) never forget the path. No fluff, just packets, payloads and persistence.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#transmissions">READ TRANSMISSIONS <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn--ghost" href="{{ '/about/' | relative_url }}">WHO IS FREY?</a>
+      </div>
+      <dl class="hero__stats">
+        <div class="hero__stat"><dt>POSTS</dt><dd>{{ site.posts | size }}</dd></div>
+        <div class="hero__stat"><dt>CATEGORIES</dt><dd>{{ site.categories | size }}</dd></div>
+        <div class="hero__stat"><dt>TAGS</dt><dd>{{ site.tags | size }}</dd></div>
+        <div class="hero__stat"><dt>SINCE</dt><dd>2024</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero__visual reveal">
+      <div class="terminal terminal--hero hud-frame">
+        <div class="terminal__bar">
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal__title">frey@void: ~/ops — zsh</span>
+          <span class="terminal__tag">TLS 1.3</span>
+        </div>
+        <div class="terminal__body" aria-hidden="true">
+          <p><span class="t-prompt">frey@void</span><span class="t-path">:~/ops</span><span class="t-dollar">$</span> whoami</p>
+          <p class="t-out">Frey — offensive security enthusiast &amp; chronic note-taker</p>
+          <p><span class="t-prompt">frey@void</span><span class="t-path">:~/ops</span><span class="t-dollar">$</span> cat mission.txt</p>
+          <p class="t-out"><span class="t-acid">[+]</span> learn offense <span class="t-arrow">-&gt;</span> build defense</p>
+          <p class="t-out"><span class="t-acid">[+]</span> break labs <span class="t-arrow">-&gt;</span> write it down</p>
+          <p class="t-out"><span class="t-acid">[+]</span> share the path <span class="t-arrow">-&gt;</span> help the next hacker</p>
+          <p><span class="t-prompt">frey@void</span><span class="t-path">:~/ops</span><span class="t-dollar">$</span> ls ./writeups | wc -l</p>
+          <p class="t-out t-acid">{{ site.posts | size }} transmissions logged</p>
+          <p><span class="t-prompt">frey@void</span><span class="t-path">:~/ops</span><span class="t-dollar">$</span> <span class="t-cursor">_</span></p>
+        </div>
+        <div class="terminal__glow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    {% for n in (1..2) %}{% assign ticker_seen = "," %}{% for cat in cats %}{% assign tslug = cat[0] | slugify %}{% assign tmarker = "," | append: tslug | append: "," %}{% unless ticker_seen contains tmarker %}{% assign ticker_seen = ticker_seen | append: tslug | append: "," %}<span class="ticker__item">{{ cat[0] }}</span><span class="ticker__sep">+</span>{% endunless %}{% endfor %}<span class="ticker__item ticker__item--hot">RED TEAMING</span><span class="ticker__sep">+</span><span class="ticker__item ticker__item--hot">HTB / THM</span><span class="ticker__sep">+</span>{% endfor %}
+  </div>
+</div>
+
+<section class="section" id="transmissions" aria-labelledby="transmissions-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker">// 01 — TRANSMISSIONS</p>
+        <h2 class="section-title" id="transmissions-title">LATEST <span class="text-neon">WRITEUPS</span></h2>
+      </div>
+      <a class="section-link" href="{{ '/archives/' | relative_url }}">FULL ARCHIVE <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </header>
+
+    <div class="post-grid">
+      {% for post in posts limit: site.home_posts %}
+        {% if forloop.first %}
+          {% include post-card.html post=post index=forloop.index featured=true %}
+        {% else %}
+          {% include post-card.html post=post index=forloop.index %}
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="section-cta reveal">
+      <a class="btn btn--ghost" href="{{ '/archives/' | relative_url }}">LOAD FULL ARCHIVE <span class="slash">//</span> {{ site.posts | size }} ENTRIES</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cats" aria-labelledby="cats-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker">// 02 — DIRECTORIES</p>
+        <h2 class="section-title" id="cats-title">EXPLORE BY <span class="text-pink">CATEGORY</span></h2>
+      </div>
+      <a class="section-link" href="{{ '/categories/' | relative_url }}">ALL CATEGORIES <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </header>
+
+    <div class="cat-grid">
+      {% assign seen_slugs = "," %}
+      {% for cat in cats %}
+        {% assign slug = cat[0] | slugify %}
+        {% assign marker = "," | append: slug | append: "," %}
+        {% unless seen_slugs contains marker %}
+          {% assign seen_slugs = seen_slugs | append: slug | append: "," %}
+          {% assign cat_total = 0 %}
+          {% assign cat_latest = nil %}
+          {% for c2 in cats %}
+            {% assign s2 = c2[0] | slugify %}
+            {% if s2 == slug %}
+              {% assign c2posts = c2[1] %}
+              {% assign cat_total = cat_total | plus: c2posts.size %}
+              {% unless cat_latest %}{% assign cat_latest = c2posts | first %}{% endunless %}
+            {% endif %}
+          {% endfor %}
+          <a class="cat-card reveal" href="{{ '/categories/' | relative_url }}#{{ slug }}">
+            <span class="cat-card__glow" aria-hidden="true"></span>
+            <span class="cat-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-terminal"/></svg></span>
+            <span class="cat-card__name">{{ cat[0] | escape }}</span>
+            <span class="cat-card__meta">{{ cat_total }} LOGS <span class="slash">//</span> LATEST {{ cat_latest.date | date: "%Y.%m.%d" }}</span>
+            <span class="cat-card__arrow" aria-hidden="true">-&gt;</span>
+          </a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--signal" aria-labelledby="signal-title">
+  <div class="container">
+    <div class="signal-panel hud-frame reveal">
+      <div class="signal-panel__copy">
+        <p class="kicker">// 03 — OPEN CHANNEL</p>
+        <h2 class="section-title" id="signal-title">GOT A <span class="text-acid">SIGNAL</span>?</h2>
+        <p>Reading logs is cool, but breaking things together is better. Follow the feed, fork the grind, or send a ping.</p>
+      </div>
+      <div class="signal-panel__actions">
+        <a class="btn btn--primary" href="https://github.com/{{ site.social.github }}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GITHUB</a>
+        <a class="btn btn--ghost" href="{{ '/feed.xml' | relative_url }}"><svg class="icon" aria-hidden="true"><use href="#i-rss"/></svg> RSS FEED</a>
+      </div>
+    </div>
+  </div>
+</section>

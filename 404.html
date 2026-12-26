@@ -1,0 +1,30 @@
+---
+layout: default
+title: "404 — Signal Lost"
+permalink: /404.html
+---
+
+<section class="notfound">
+  <div class="container notfound__inner">
+    <p class="kicker reveal">// ERROR 404 — ROUTE NOT FOUND</p>
+    <h1 class="notfound__code glitch" data-text="404">404</h1>
+    <div class="notfound__terminal terminal hud-frame reveal">
+      <div class="terminal__bar">
+        <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="terminal__title">frey@void: ~/404 — zsh</span>
+        <span class="terminal__tag">SIGNAL LOST</span>
+      </div>
+      <div class="terminal__body" aria-hidden="true">
+        <p><span class="t-prompt">frey@void</span><span class="t-dollar">$</span> curl -I {{ page.url }}</p>
+        <p class="t-out t-pink">HTTP/2 404 — the packet you requested vanished into the void</p>
+        <p><span class="t-prompt">frey@void</span><span class="t-dollar">$</span> find / -name "lost-page" 2&gt;/dev/null</p>
+        <p class="t-out">find: no such transmission. try tracing the archive instead.</p>
+        <p><span class="t-prompt">frey@void</span><span class="t-dollar">$</span> <span class="t-cursor">_</span></p>
+      </div>
+    </div>
+    <div class="notfound__actions reveal">
+      <a class="btn btn--primary" href="{{ '/' | relative_url }}">RETURN HOME <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <a class="btn btn--ghost" href="{{ '/archives/' | relative_url }}">BROWSE ARCHIVE</a>
+    </div>
+  </div>
+</section>

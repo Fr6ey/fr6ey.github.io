@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" data-accent="cyan">
+{% include head.html %}
+<body id="top" class="layout-{{ page.layout | default: 'default' }}">
+  {% include icons.html %}
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--a"></div>
+    <div class="bg-glow bg-glow--b"></div>
+  </div>
+
+  {% include header.html %}
+
+  <main id="main" class="site-main">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+  {% include search.html %}
+  {% include boot.html %}
+
+  <script src="{{ '/assets/js/cyber.js' | relative_url }}" defer></script>
+</body>
+</html>

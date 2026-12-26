@@ -1,0 +1,128 @@
+---
+layout: default
+---
+{% assign p = page %}
+{% assign cat0 = p.categories.first | default: "Log" %}
+{% assign img = p.image.path %}
+{% assign words = p.content | number_of_words %}
+{% assign mins = words | divided_by: 200 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+
+<div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
+
+<article class="post">
+  <header class="post-hero{% if img %} post-hero--media{% endif %}">
+    {% if img %}
+    <div class="post-hero__bg" aria-hidden="true"><img src="{{ img | escape }}" alt="" decoding="async"></div>
+    {% endif %}
+    <div class="post-hero__overlay" aria-hidden="true"></div>
+    <div class="container post-hero__inner">
+      <nav class="crumbs reveal" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">~</a><span class="crumbs__sep">/</span>
+        <a href="{{ '/categories/' | relative_url }}">categories</a><span class="crumbs__sep">/</span>
+        <a href="{{ '/categories/' | relative_url }}#{{ cat0 | slugify }}">{{ cat0 }}</a><span class="crumbs__sep">/</span>
+        <span class="crumbs__current" aria-current="page">{{ p.title | escape | truncate: 38 }}</span>
+      </nav>
+
+      <div class="post-hero__chips reveal">
+        {% for c in p.categories %}
+        <a class="chip chip--cat" href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>
+        {% endfor %}
+        <span class="chip chip--ghost">LOG_{{ p.date | date: "%Y%m%d" }}</span>
+      </div>
+
+      <h1 class="post-title glitch" data-text="{{ p.title | escape }}">{{ p.title | escape }}</h1>
+
+      <div class="post-meta reveal">
+        <span class="post-meta__item"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %d, %Y" }}</time></span>
+        <span class="post-meta__item"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{ mins }} min read</span>
+        <span class="post-meta__item"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>{{ words }} words</span>
+        {% if p.last_modified_at %}<span class="post-meta__item post-meta__item--updated">UPDATED {{ p.last_modified_at | date: "%Y.%m.%d" }}</span>{% endif %}
+      </div>
+    </div>
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-article hud-frame">
+      <div class="post-content" id="post-content">
+        {{ content }}
+      </div>
+
+      <footer class="post-footer">
+        {% if p.tags.size > 0 %}
+        <div class="post-tags">
+          <span class="post-tags__label"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg> TAGS</span>
+          <div class="post-tags__list">
+            {% for tag in p.tags %}
+            <a class="chip chip--tag" href="{{ '/tags/' | relative_url }}#tag-{{ tag | slugify }}">#{{ tag | escape }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="post-share">
+          <span class="post-tags__label"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg> TRANSMIT</span>
+          <div class="post-share__actions">
+            <a class="share-btn" href="https://twitter.com/intent/tweet?text={{ p.title | uri_escape | escape }}&amp;url={{ p.url | absolute_url | uri_escape | escape }}" target="_blank" rel="noopener" aria-label="Share on X">
+              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </a>
+            <button type="button" class="share-btn" id="copy-link" data-url="{{ p.url | absolute_url }}" aria-label="Copy link to post">
+              <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+              <span class="share-btn__text">COPY LINK</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="post-author">
+          <img class="post-author__avatar" src="{{ site.avatar }}" alt="Frey" width="52" height="52" loading="lazy">
+          <div class="post-author__body">
+            <p class="post-author__name">WRITTEN BY <a href="{{ '/about/' | relative_url }}">{{ site.social.name | default: site.author }}</a></p>
+            <p class="post-author__bio">Offensive security learner documenting web exploitation, Active Directory and red teaming — one lab at a time.</p>
+          </div>
+          <span class="post-author__sig" aria-hidden="true">// EOF</span>
+        </div>
+      </footer>
+    </div>
+
+    <aside class="post-hud" aria-label="Post tools">
+      {% if site.toc %}
+      <nav class="hud-panel toc" id="toc" aria-label="Table of contents">
+        <div class="hud-panel__head"><span class="hud-panel__dot" aria-hidden="true"></span> INDEX <span class="hud-panel__code">// TOC</span></div>
+        <ol class="toc__list" id="toc-list"></ol>
+        <p class="toc__empty" id="toc-empty">NO SECTIONS DETECTED</p>
+        <div class="toc__progress"><span id="toc-progress"></span></div>
+      </nav>
+      {% endif %}
+
+      <div class="hud-panel post-hud__panel">
+        <div class="hud-panel__head"><span class="hud-panel__dot" aria-hidden="true"></span> METADATA <span class="hud-panel__code">// LOG</span></div>
+        <dl class="hud-meta">
+          <div><dt>DATE</dt><dd>{{ p.date | date: "%Y.%m.%d" }}</dd></div>
+          <div><dt>READ</dt><dd>{{ mins }} MIN</dd></div>
+          <div><dt>SIZE</dt><dd>{{ words }} WORDS</dd></div>
+          <div><dt>CAT</dt><dd><a href="{{ '/categories/' | relative_url }}#{{ cat0 | slugify }}">{{ cat0 }}</a></dd></div>
+        </dl>
+        <a class="btn btn--ghost btn--block" href="{{ '/archives/' | relative_url }}">ALL TRANSMISSIONS</a>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="container post-pager" aria-label="Adjacent posts">
+    {% if p.previous %}
+    <a class="pager-card reveal" href="{{ p.previous.url | relative_url }}">
+      <span class="pager-card__label"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg> OLDER TRANSMISSION</span>
+      <span class="pager-card__title">{{ p.previous.title | escape }}</span>
+    </a>
+    {% else %}
+    <div class="pager-empty" aria-hidden="true"></div>
+    {% endif %}
+    {% if p.next %}
+    <a class="pager-card pager-card--next reveal" href="{{ p.next.url | relative_url }}">
+      <span class="pager-card__label">NEWER TRANSMISSION <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+      <span class="pager-card__title">{{ p.next.title | escape }}</span>
+    </a>
+    {% else %}
+    <div class="pager-empty" aria-hidden="true"></div>
+    {% endif %}
+  </nav>
+</article>

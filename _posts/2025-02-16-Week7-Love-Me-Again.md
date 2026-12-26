@@ -31,7 +31,7 @@ Alright, so HTB Season 7 is still going on. I am still keeping it up just for fu
 
 # I Made Another YouTube Video, Lol. That Was So Funny.
 
-So, I was testing myself with that mystery box, and then I ended up solving it and making a video about it. So cool, right? Check out my YouTube channel for that. The name is **freyxfi** if you haven't already.
+So, I was testing myself with that mystery box, and then I ended up solving it and making a video about it. So cool, right? Check out my YouTube channel for that. The name is **fr6ey** if you haven't already.
 
 # Ruby Rank Achieved on HTB Season 7
 

@@ -1,0 +1,51 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — home">
+          <span class="brand__mark" aria-hidden="true"><span class="brand__glyph">F<span>//</span></span></span>
+          <span class="brand__text">
+            <span class="brand__name">FREY<span class="brand__slash">//</span>SEC</span>
+            <span class="brand__sub">_cybersec.log</span>
+          </span>
+        </a>
+        <p>{{ site.description }}</p>
+        {% include social.html %}
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">// NAVIGATE</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/' | relative_url }}">~/home</a></li>
+          <li><a href="{{ '/archives/' | relative_url }}">~/archives</a></li>
+          <li><a href="{{ '/categories/' | relative_url }}">~/categories</a></li>
+          <li><a href="{{ '/tags/' | relative_url }}">~/tags</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">~/about</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">// SIGNALS</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/feed.xml' | relative_url }}">atom.xml</a></li>
+          <li><a href="https://github.com/{{ site.social.github }}" target="_blank" rel="noopener">github/{{ site.social.github }}</a></li>
+          <li><a href="https://twitter.com/{{ site.social.twitter }}" target="_blank" rel="noopener">x/{{ site.social.twitter }}</a></li>
+          <li><a href="https://app.hackthebox.com/" target="_blank" rel="noopener">hackthebox</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col--status">
+        <h2 class="footer-heading">// SYSTEM</h2>
+        <div class="hud-panel footer-terminal">
+          <p><span class="t-prompt">root@frey</span><span class="t-dollar">$</span> ./status --check</p>
+          <p class="t-out"><span class="t-acid">[ OK ]</span> UPLINK ENCRYPTED</p>
+          <p class="t-out"><span class="t-acid">[ OK ]</span> {{ site.posts | size }} TRANSMISSIONS INDEXED</p>
+          <p class="t-out"><span class="t-acid">[ OK ]</span> RUNNING ON GITHUB PAGES</p>
+          <p class="t-out t-muted">last build // {{ site.time | date: "%Y.%m.%d %H:%M" }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.social.name | default: site.author }} <span class="slash">//</span> ALL SIGNALS RESERVED</p>
+      <p class="footer-bottom__mid"><span class="pulse-dot"></span> SYSTEM NOMINAL</p>
+      <a class="to-top" href="#top">BACK TO TOP <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </div>
+</footer>

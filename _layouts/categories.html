@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{% assign cats = site.categories | sort %}
+
+<header class="page-hero">
+  <div class="container">
+    <p class="kicker reveal">// CATEGORIES</p>
+    <h1 class="page-title glitch reveal" data-text="DIRECTORY TREE">DIRECTORY <span class="text-pink">TREE</span></h1>
+    <p class="page-hero__desc reveal">Browse the archive by operation type. {{ site.categories | size }} directories, {{ site.posts | size }} logs.</p>
+  </div>
+</header>
+
+<div class="container page-body">
+  <div class="chip-cloud reveal" aria-label="Jump to category">
+    {% assign seen = "," %}
+    {% for cat in cats %}
+      {% assign slug = cat[0] | slugify %}
+      {% assign marker = "," | append: slug | append: "," %}
+      {% unless seen contains marker %}
+        {% assign seen = seen | append: slug | append: "," %}
+        {% assign total = 0 %}
+        {% for c2 in cats %}
+          {% assign s2 = c2[0] | slugify %}
+          {% if s2 == slug %}
+            {% assign group_posts = c2[1] %}
+            {% assign total = total | plus: group_posts.size %}
+          {% endif %}
+        {% endfor %}
+        <a class="chip chip--filter" href="#{{ slug }}">{{ cat[0] | escape }} <b>{{ total }}</b></a>
+      {% endunless %}
+    {% endfor %}
+  </div>
+
+  {% assign seen = "," %}
+  {% for cat in cats %}
+    {% assign slug = cat[0] | slugify %}
+    {% assign marker = "," | append: slug | append: "," %}
+    {% unless seen contains marker %}
+      {% assign seen = seen | append: slug | append: "," %}
+      {% assign total = 0 %}
+      {% for c2 in cats %}
+        {% assign s2 = c2[0] | slugify %}
+        {% if s2 == slug %}
+          {% assign group_posts = c2[1] %}
+          {% assign total = total | plus: group_posts.size %}
+        {% endif %}
+      {% endfor %}
+      <section class="tax-section reveal" id="{{ slug }}">
+        <div class="tax-section__head">
+          <h2 class="tax-section__title"><span class="tax-section__sig">~/</span>{{ cat[0] | escape }}</h2>
+          <span class="tax-section__count">{{ total }} LOGS</span>
+        </div>
+        <div class="post-grid post-grid--compact">
+          {% for c2 in cats %}
+            {% assign s2 = c2[0] | slugify %}
+            {% if s2 == slug %}
+              {% assign group_posts = c2[1] %}
+              {% for post in group_posts %}
+                {% include post-card.html post=post index=forloop.index %}
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endunless %}
+  {% endfor %}
+</div>

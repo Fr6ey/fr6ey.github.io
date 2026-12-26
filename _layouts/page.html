@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign p = page %}
+<header class="page-hero">
+  <div class="container">
+    <p class="kicker reveal">// {{ p.url | remove: '/' | default: 'page' | upcase }}</p>
+    <h1 class="page-title glitch" data-text="{{ p.title | default: p.url | escape }}">{{ p.title | default: p.url }}</h1>
+    {% if p.description %}<p class="page-hero__desc reveal">{{ p.description }}</p>{% endif %}
+  </div>
+</header>
+
+<div class="container page-layout">
+  <div class="page-content post-content hud-frame">
+    {{ content }}
+  </div>
+</div>

@@ -1,0 +1,33 @@
+{% assign p = include.post %}
+{% assign card_cat = p.categories.first | default: "Log" %}
+{% assign words = p.content | number_of_words %}
+{% assign mins = words | divided_by: 200 %}
+{% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+{% assign img = p.image.path %}
+{% assign excerpt = p.excerpt | strip_html | normalize_whitespace | strip %}
+{% if excerpt == "" %}{% assign excerpt = p.content | strip_html | normalize_whitespace | strip %}{% endif %}
+{% assign excerpt = excerpt | truncate: 155 %}
+<article class="post-card{% if include.featured %} post-card--featured{% endif %} reveal" data-cat="{{ card_cat | slugify }}">
+  <a class="post-card__cover" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% if img %}
+    <img src="{{ img | escape }}" alt="" loading="{% if include.featured %}eager{% else %}lazy{% endif %}" decoding="async">
+    {% else %}
+    <span class="post-card__fallback">{{ card_cat | slice: 0, 2 | upcase }}</span>
+    {% endif %}
+    <span class="post-card__scan"></span>
+    <span class="post-card__idx">#{{ include.index | prepend: "00" | slice: -2, 2 }}</span>
+  </a>
+  <div class="post-card__body">
+    <div class="post-card__top">
+      <a class="chip chip--cat" href="{{ '/categories/' | relative_url }}#{{ card_cat | slugify }}">{{ card_cat }}</a>
+      {% if include.featured %}<span class="chip chip--hot">LATEST</span>{% endif %}
+    </div>
+    <h3 class="post-card__title"><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></h3>
+    <p class="post-card__excerpt">{{ excerpt | escape }}</p>
+    <div class="post-card__meta">
+      <span class="post-card__date"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%Y.%m.%d" }}</time></span>
+      <span class="post-card__read"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{ mins }} MIN</span>
+      <span class="post-card__go" aria-hidden="true">OPEN <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+    </div>
+  </div>
+</article>

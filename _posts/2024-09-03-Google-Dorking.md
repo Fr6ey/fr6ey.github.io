@@ -59,7 +59,7 @@ We’ve seen the `site:` Dork. Now, there are others too, such as `intext:`, `in
 I’ve only covered the basics, but you can go further. If you want to see all the advanced Dorks, I’ll leave this link here: [https://web.archive.org/web/20140822191407/http://www.boris-koch.de/wp-content/uploads/2011/01/Liste-Google-Hacking.pdf](https://web.archive.org/web/20140822191407/http://www.boris-koch.de/wp-content/uploads/2011/01/Liste-Google-Hacking.pdf).  
 Thanks to whoever archived it—it’s gold. I’ve had this stored on my PC for so long, and now it’s yours too.
 
-*Note: I’ll make a YouTube video on this on my channel "freyxfi" soon, once I fix my schedule. Maybe next Sunday. But for today, that’s it.*
+*Note: I’ll make a YouTube video on this on my channel "fr6ey" soon, once I fix my schedule. Maybe next Sunday. But for today, that’s it.*
 
 ### Python Tuples and Japanese
 

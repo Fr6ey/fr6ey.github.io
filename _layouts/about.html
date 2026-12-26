@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<div class="container page-layout about-layout">
+  <div class="about-top">
+    <div class="profile-card hud-frame reveal">
+      <div class="profile-card__scan" aria-hidden="true"></div>
+      <div class="profile-card__avatar">
+        <img src="{{ site.avatar }}" alt="Frey" width="140" height="140">
+        <span class="profile-card__status" aria-hidden="true"></span>
+      </div>
+      <p class="profile-card__handle">frey@void<span class="slash">:~$</span> _</p>
+      <h1 class="profile-card__name glitch" data-text="{{ site.social.name | default: site.author }}">{{ site.social.name | default: site.author }}</h1>
+      <p class="profile-card__role">OFFENSIVE SECURITY // NOTE-TAKER</p>
+      <div class="profile-card__stats">
+        <div><b>{{ site.posts | size }}</b><span>LOGS</span></div>
+        <div><b>{{ site.categories | size }}</b><span>CATS</span></div>
+        <div><b>2024</b><span>SINCE</span></div>
+      </div>
+      {% include social.html %}
+    </div>
+
+    <div class="about-intro">
+      <p class="kicker reveal">// IDENTITY</p>
+      <h2 class="section-title reveal">THE HUMAN BEHIND <span class="text-neon">THE TERMINAL</span></h2>
+      <div class="about-terminal terminal reveal">
+        <div class="terminal__bar">
+          <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal__title">frey@void: ~/profile — zsh</span>
+          <span class="terminal__tag">ID VERIFIED</span>
+        </div>
+        <div class="terminal__body" aria-hidden="true">
+          <p><span class="t-prompt">frey@void</span><span class="t-dollar">$</span> cat profile.json</p>
+          <p class="t-out">{</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"callsign"</span>: <span class="t-str">"Frey"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"focus"</span>: [<span class="t-str">"web security"</span>, <span class="t-str">"active directory"</span>, <span class="t-str">"red teaming"</span>],</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"currently"</span>: <span class="t-str">"100 Days of Hacking -&gt; HTB/THM labs"</span>,</p>
+          <p class="t-out">&nbsp;&nbsp;<span class="t-key">"motto"</span>: <span class="t-str">"break it, understand it, write it down"</span></p>
+          <p class="t-out">}</p>
+          <p><span class="t-prompt">frey@void</span><span class="t-dollar">$</span> <span class="t-cursor">_</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content post-content about-content hud-frame">
+    {{ content }}
+  </div>
+</div>

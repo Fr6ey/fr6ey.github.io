@@ -1,0 +1,36 @@
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — home">
+      <span class="brand__mark" aria-hidden="true">
+        <span class="brand__glyph">F<span>//</span></span>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">FREY<span class="brand__slash">//</span>SEC</span>
+        <span class="brand__sub">_cybersec.log</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a class="nav__link{% if page.layout == 'home' %} is-active{% endif %}" href="{{ '/' | relative_url }}"><span class="nav__sig">~</span>/home</a>
+      <a class="nav__link{% if page.url == '/archives/' %} is-active{% endif %}" href="{{ '/archives/' | relative_url }}"><span class="nav__sig">~</span>/archives</a>
+      <a class="nav__link{% if page.url == '/categories/' %} is-active{% endif %}" href="{{ '/categories/' | relative_url }}"><span class="nav__sig">~</span>/categories</a>
+      <a class="nav__link{% if page.url == '/tags/' %} is-active{% endif %}" href="{{ '/tags/' | relative_url }}"><span class="nav__sig">~</span>/tags</a>
+      <a class="nav__link{% if page.url == '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}"><span class="nav__sig">~</span>/about</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn accent-btn" id="accent-cycle" aria-label="Cycle accent color" title="Cycle accent // cyan / magenta / acid">
+        <span class="accent-dot" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="icon-btn search-btn" id="search-open" aria-label="Search posts" title="Search posts ( / )">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="kbd-hint" aria-hidden="true">/</span>
+      </button>
+      <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <svg class="icon icon--open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="header-scan" aria-hidden="true"></div>
+</header>

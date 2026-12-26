@@ -17,7 +17,7 @@ Hello everyone, I'm back with another weekly blog. Let me first share what I wor
 
 ## 1. Active Directory Setup
 
-As I mentioned in [this tweet](https://x.com/Freyxfi/status/1862834655256256617), I focused on Active Directory (AD) this week. I created a local lab setup for practice, which used up all the space on my computer (not great, but worth it). Here's a quick guide to help you set up your own AD lab:
+As I mentioned in [this tweet](https://x.com/Fr6ey/status/1862834655256256617), I focused on Active Directory (AD) this week. I created a local lab setup for practice, which used up all the space on my computer (not great, but worth it). Here's a quick guide to help you set up your own AD lab:
 
 ### Requirements:
 - 1 server as a **Domain Controller**  

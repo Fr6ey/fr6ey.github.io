@@ -1,0 +1,50 @@
+/* ============================================================
+   TOKENS — FREY // CYBERSEC neon grid
+   ============================================================ */
+:root {
+  --bg: #04050a;
+  --bg-2: #070a12;
+  --panel: #0a101c;
+  --panel-2: #0d1524;
+  --ink: #e6f4ff;
+  --ink-soft: #b9cadd;
+  --muted: #7d90a8;
+  --dim: #4e5f76;
+
+  --a1: #00f0ff;
+  --a1-rgb: 0, 240, 255;
+  --a2: #ff2bd6;
+  --a2-rgb: 255, 43, 214;
+  --acid: #c6ff3d;
+  --violet: #8b6cff;
+  --amber: #ffb020;
+  --red: #ff3b5c;
+  --green: #49ffa8;
+
+  --line: rgba(var(--a1-rgb), .18);
+  --line-soft: rgba(255, 255, 255, .07);
+  --line-strong: rgba(var(--a1-rgb), .48);
+
+  --font-display: "Orbitron", "Rajdhani", system-ui, sans-serif;
+  --font-ui: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --header-h: 72px;
+  --container: 1240px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --cut: 16px;
+}
+
+html[data-accent="magenta"] {
+  --a1: #ff2bd6;
+  --a1-rgb: 255, 43, 214;
+  --a2: #8b6cff;
+  --a2-rgb: 139, 108, 255;
+}
+
+html[data-accent="acid"] {
+  --a1: #c6ff3d;
+  --a1-rgb: 198, 255, 61;
+  --a2: #00f0ff;
+  --a2-rgb: 0, 240, 255;
+}
